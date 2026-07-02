@@ -1,0 +1,15 @@
+# Large challenge dataset
+data/candidates.jsonl
+
+# Generated files
+logs/
+output/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment
+.env
