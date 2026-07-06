@@ -87,7 +87,7 @@ Application settings are managed through environment variables using **Pydantic 
 
 The project is being developed incrementally in clearly defined modules. Each module introduces a new stage of the ranking pipeline while keeping the application in a working state throughout development.
 
-The initial modules focus on project setup, candidate loading, job description parsing, feature extraction, and the scoring engine. Subsequent modules introduce ranking, explanation generation, submission generation, API integration, testing, and final cleanup.
+The initial modules focus on project setup, candidate loading, job description parsing, feature extraction, scoring, ranking, and explanation generation. Subsequent modules introduce submission generation, API integration, testing, and final cleanup.
 
 This iterative workflow keeps the codebase stable, simplifies testing, and makes future enhancements significantly easier.
 

@@ -625,6 +625,55 @@ def _consistency_checks(
 
 
 # ---------------------------------------------------------------------------
+# Public skill-name helper (used by explanation engine)
+# ---------------------------------------------------------------------------
+
+
+def get_matched_skill_names(
+    candidate_skills: list[Skill],
+    jd_skills: list[str],
+    max_results: int = 5,
+) -> list[str]:
+    """
+    Return the canonical JD skill names that fuzzy-matched the candidate.
+
+    Parameters
+    ----------
+    candidate_skills:
+        The candidate's full skill list.
+    jd_skills:
+        The JD's required or preferred skill list.
+    max_results:
+        Maximum number of matched names to return.
+
+    Returns
+    -------
+    list[str]
+        JD-side canonical skill names that were matched (original casing).
+    """
+    if not jd_skills or not candidate_skills:
+        return []
+
+    cand_skill_names = [s.name.lower() for s in candidate_skills]
+    matched_names: list[str] = []
+
+    for jd_skill in jd_skills:
+        if len(matched_names) >= max_results:
+            break
+        jd_lower = jd_skill.lower()
+        result = process.extractOne(
+            jd_lower,
+            cand_skill_names,
+            scorer=fuzz.token_set_ratio,
+            score_cutoff=_FUZZY_THRESHOLD,
+        )
+        if result is not None:
+            matched_names.append(jd_skill)  # Return canonical JD spelling
+
+    return matched_names
+
+
+# ---------------------------------------------------------------------------
 # Generic math helpers
 # ---------------------------------------------------------------------------
 
